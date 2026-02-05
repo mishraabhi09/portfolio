@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Download, Linkedin, Github, CheckCircle } from 'lucide-react';
 import { portfolioData } from '../data/mock';
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -10,6 +12,7 @@ const Contact = () => {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -28,9 +31,30 @@ const Contact = () => {
     }, 3000);
   };
 
-  const handleDownloadResume = () => {
-    // This will be replaced with actual backend call
-    window.open(portfolioData.personal.resumeUrl, '_blank');
+  const handleDownloadResume = async () => {
+    try {
+      setDownloading(true);
+      const response = await fetch(`${BACKEND_URL}/api/download-resume`);
+      
+      if (!response.ok) {
+        throw new Error('Failed to download resume');
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Abhinav_Mishra_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      alert('Failed to download resume. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
   };
 
   return (
