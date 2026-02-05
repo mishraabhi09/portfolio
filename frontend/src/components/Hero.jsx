@@ -94,13 +94,14 @@ const Hero = () => {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
             <button
               onClick={handleDownloadResume}
-              className="group px-8 py-4 bg-blue-900 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2"
+              disabled={downloading}
+              className="group px-8 py-4 bg-blue-900 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 boxShadow: '0 10px 25px rgba(30, 58, 138, 0.3)'
               }}
             >
-              <Download className="w-5 h-5 group-hover:animate-bounce" />
-              Download Resume
+              <Download className={`w-5 h-5 ${downloading ? 'animate-bounce' : 'group-hover:animate-bounce'}`} />
+              {downloading ? 'Downloading...' : 'Download Resume'}
             </button>
             <button
               onClick={scrollToContact}
