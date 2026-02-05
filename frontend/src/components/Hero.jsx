@@ -2,8 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail, Download, ChevronDown } from 'lucide-react';
 import { portfolioData } from '../data/mock';
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
 const Hero = () => {
   const [offsetY, setOffsetY] = useState(0);
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setOffsetY(window.pageYOffset);
@@ -11,9 +14,30 @@ const Hero = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleDownloadResume = () => {
-    // This will be replaced with actual backend call
-    window.open(portfolioData.personal.resumeUrl, '_blank');
+  const handleDownloadResume = async () => {
+    try {
+      setDownloading(true);
+      const response = await fetch(`${BACKEND_URL}/api/download-resume`);
+      
+      if (!response.ok) {
+        throw new Error('Failed to download resume');
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Abhinav_Mishra_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      alert('Failed to download resume. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
   };
 
   const scrollToContact = () => {
