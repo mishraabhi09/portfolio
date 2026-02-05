@@ -39,7 +39,7 @@ const Hero = () => {
         <div className="text-center space-y-8">
           {/* Greeting */}
           <div className="inline-block">
-            <span className="px-4 py-2 bg-blue-100 text-blue-900 rounded-full text-sm font-medium tracking-wide">👋 Welcome to my portfolio</span>
+            <span className="px-4 py-2 bg-blue-100 text-blue-900 rounded-full text-sm font-medium tracking-wide">Welcome to my portfolio</span>
           </div>
 
           {/* Name with 3D effect */}
