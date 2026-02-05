@@ -87,16 +87,18 @@ const Projects = () => {
                 <div className="flex gap-3 pt-4 border-t border-gray-100">
                   <a
                     href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-all duration-300 transform hover:scale-105 shadow-md"
-                    onClick={(e) => e.preventDefault()}
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span className="text-sm font-medium">Live Demo</span>
                   </a>
                   <a
                     href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105"
-                    onClick={(e) => e.preventDefault()}
                   >
                     <Github className="w-4 h-4" />
                     <span className="text-sm font-medium">Code</span>
