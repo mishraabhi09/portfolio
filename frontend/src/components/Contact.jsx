@@ -115,10 +115,11 @@ const Contact = () => {
             <div className="space-y-4">
               <button
                 onClick={handleDownloadResume}
-                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-blue-900 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                disabled={downloading}
+                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-blue-900 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <Download className="w-5 h-5" />
-                Download Resume
+                <Download className={`w-5 h-5 ${downloading ? 'animate-bounce' : ''}`} />
+                {downloading ? 'Downloading...' : 'Download Resume'}
               </button>
 
               <div className="grid grid-cols-2 gap-4">
