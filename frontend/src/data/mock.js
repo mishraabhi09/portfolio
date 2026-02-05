@@ -66,8 +66,8 @@ export const portfolioData = {
         "Built scalable Node.js/Express APIs to power AI-driven course generation and real-time collaboration",
         "Implemented Redux for streamlined, consistent state management"
       ],
-      link: "#",
-      github: "#"
+      link: "https://github.com/mishraabhi09",
+      github: "https://github.com/mishraabhi09"
     },
     {
       id: 2,
@@ -79,8 +79,8 @@ export const portfolioData = {
         "Designed a responsive UI for easy food search and multi-platform presence",
         "Integrated real-time restaurant data using Swiggy's public API"
       ],
-      link: "#",
-      github: "#"
+      link: "https://github.com/mishraabhi09",
+      github: "https://github.com/mishraabhi09"
     },
     {
       id: 3,
@@ -92,8 +92,8 @@ export const portfolioData = {
         "Added goal-setting features to help users plan and track financial targets",
         "Integrated interactive charts for clear visualization of income, expenses, and savings"
       ],
-      link: "#",
-      github: "#"
+      link: "https://github.com/mishraabhi09",
+      github: "https://github.com/mishraabhi09"
     }
   ],
   
