@@ -43,6 +43,23 @@ class StatusCheckCreate(BaseModel):
 async def root():
     return {"message": "Hello World"}
 
+@api_router.get("/download-resume")
+async def download_resume():
+    """Download resume PDF file"""
+    resume_path = ROOT_DIR / "static" / "Abhinav_CV.pdf"
+    
+    if not resume_path.exists():
+        return {"error": "Resume file not found"}, 404
+    
+    return FileResponse(
+        path=str(resume_path),
+        media_type="application/pdf",
+        filename="Abhinav_Mishra_Resume.pdf",
+        headers={
+            "Content-Disposition": "attachment; filename=Abhinav_Mishra_Resume.pdf"
+        }
+    )
+
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
     status_dict = input.model_dump()
